@@ -1,0 +1,12 @@
+build/
+cmake-build-*/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+__pycache__/
+.pytest_cache/
+.vscode/
+.idea/
