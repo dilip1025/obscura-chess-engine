@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build -j
+      - name: Perft and search tests
+        run: ctest --test-dir build --output-on-failure
+      - name: Bench
+        run: ./build/obscura bench 6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python bindings
+        run: |
+          pip install pytest
+          python -m pytest -q python/test_bindings.py
